@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { auflage: CollectionEntry<'auflagen'>; eager?: boolean }
+const { auflage: { data }, eager = false } = Astro.props;
+---
+{(data.cover || import.meta.env.DEV) && (
+  <div class="cover">
+    {data.cover
+      ? <Image src={data.cover} alt={data.coverText ?? ''} widths={[400, 800, 1200]} sizes="(max-width: 46rem) 90vw, 30rem" loading={eager ? 'eager' : 'lazy'} />
+      : <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 34Q53 47 66 50Q53 53 50 66Q47 53 34 50Q47 47 50 34Z" /></svg>}
+  </div>
+)}
+<style>
+  /* Doppelrahmen wie auf Einlage und Aufsteller */
+  .cover { aspect-ratio: 1; border: 4px solid var(--nacht); padding: 5px; background: var(--papier); }
+  .cover > * { width: 100%; height: 100%; object-fit: cover; outline: 1px solid var(--nacht); }
+  path { fill: none; stroke: var(--gold); stroke-width: .6; }
+</style>

@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import Leer from './Leer.astro';
+interface Props { auflage: CollectionEntry<'auflagen'> }
+const { auflage } = Astro.props;
+const { titel, untertitel, jahr } = auflage.data;
+---
+<article>
+  <Cover auflage={auflage} />
+  <div>
+    {jahr ? <p class="jahr">{jahr}</p> : <Leer breite="4rem" />}
+    <h2>{titel ?? <Leer breite="85%" />}</h2>
+    {untertitel ? <p class="einleitung">{untertitel}</p> : <Leer zeilen={3} />}
+    <a href={`/auflagen/${auflage.id}`}>Zur Auflage<span class="nur-vorlesen"> {titel}</span></a>
+  </div>
+</article>
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 7vw, 6rem); align-items: center; }
+  .jahr { font: 1.5rem/1 var(--schrift-titel); color: var(--grau); }
+  h2 { margin-block: .5rem 1rem; }
+  a { display: inline-block; margin-top: 1.75rem; font-weight: 700; }
+  @media (max-width: 46rem) { article { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,12 @@
+---
+// Der Fließtext einer Markdown-Datei; ohne Text nur Schreibzeilen in der Entwicklung.
+import { render, type CollectionEntry } from 'astro:content';
+import Leer from './Leer.astro';
+interface Props { eintrag: CollectionEntry<'seiten' | 'auflagen' | 'gesellschafter'>; zeilen?: number; class?: string }
+const { eintrag, zeilen = 5, class: klasse } = Astro.props;
+const { Content } = await render(eintrag);
+const gefuellt = Boolean(eintrag.body?.trim());
+---
+{(gefuellt || import.meta.env.DEV) && (
+  <div class={klasse}><div class="text">{gefuellt ? <Content /> : <Leer zeilen={zeilen} />}</div></div>
+)}

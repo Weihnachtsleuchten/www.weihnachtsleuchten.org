@@ -1,0 +1,17 @@
+---
+import { getEntry } from 'astro:content';
+import Unterseite from '../../layouts/Unterseite.astro';
+import Inhalt from '../../components/Inhalt.astro';
+import AuflageVorschau from '../../components/AuflageVorschau.astro';
+import { ladeAuflagen } from '../../begriffe';
+
+const seite = (await getEntry('seiten', 'auflagen'))!;
+const auflagen = await ladeAuflagen();
+---
+<Unterseite {...seite.data}>
+  <Inhalt eintrag={seite} zeilen={3} />
+  <div class="liste">{auflagen.map((a) => <AuflageVorschau auflage={a} />)}</div>
+</Unterseite>
+<style>
+  .liste { display: grid; gap: var(--abstand); margin-top: 4rem; }
+</style>

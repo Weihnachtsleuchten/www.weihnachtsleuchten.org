@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Unterseite from '../../layouts/Unterseite.astro';
+import Inhalt from '../../components/Inhalt.astro';
+import Cover from '../../components/Cover.astro';
+import Weg from '../../components/Weg.astro';
+import Abrechnung from '../../components/Abrechnung.astro';
+import Leer from '../../components/Leer.astro';
+import { euro, ladeAuflagen } from '../../begriffe';
+
+export async function getStaticPaths() {
+  return (await ladeAuflagen()).map((auflage) => ({ params: { id: auflage.id }, props: { auflage } }));
+}
+interface Props { auflage: CollectionEntry<'auflagen'> }
+const { auflage } = Astro.props;
+const { titel, untertitel, jahr, preis, lieder, stand, einnahmen } = auflage.data;
+const dev = import.meta.env.DEV;
+---
+<Unterseite titel={titel} beschreibung={untertitel} einleitung={untertitel}>
+  <div class="oben">
+    <div class="links">
+      <Cover auflage={auflage} eager />
+      <dl>
+        {(jahr || dev) && <div><dt>Jahr</dt><dd>{jahr ?? <Leer breite="5rem" />}</dd></div>}
+        {(preis != null || dev) && <div><dt>Preis</dt><dd>{preis != null ? euro(preis) : <Leer breite="5rem" />}</dd></div>}
+      </dl>
+    </div>
+    <div>
+      <Inhalt eintrag={auflage} />
+      {(lieder?.length || dev) && (
+        <section class="lieder">
+          <h2>Lieder</h2>
+          <ol>{lieder?.length ? lieder.map((l) => <li>{l}</li>) : Array.from({ length: 6 }, () => <li><Leer /></li>)}</ol>
+        </section>
+      )}
+    </div>
+  </div>
+  {(stand || dev) && <section aria-label="Stand"><Weg stand={stand} /></section>}
+  {(einnahmen != null || dev) && <section><h2 class="ueber">Abrechnung</h2><Abrechnung auflage={auflage} /></section>}
+</Unterseite>
+<style>
+  .oben { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 7vw, 6rem); align-items: start; }
+  dl { margin-top: 1.5rem; }
+  dl div { display: flex; justify-content: space-between; align-items: baseline; padding-block: .5rem; border-bottom: 1px solid var(--linie); }
+  .lieder:not(:first-child) { margin-top: 3.5rem; }
+  .lieder h2, .ueber { margin-bottom: 1.5rem; }
+  ol { padding-left: 1.75em; }
+  li { padding: .3rem 0 .3rem .4rem; }
+  li::marker { color: var(--grau); font-variant-numeric: tabular-nums; }
+  .oben ~ section { margin-top: var(--abstand); }
+  @media (max-width: 46rem) { .oben { grid-template-columns: 1fr; } }
+</style>

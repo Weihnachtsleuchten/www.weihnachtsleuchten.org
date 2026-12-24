@@ -1,0 +1,31 @@
+---
+import '@fontsource/alegreya-sans/latin-400.css';
+import '@fontsource/alegreya-sans/latin-400-italic.css';
+import '@fontsource/alegreya-sans/latin-700.css';
+import '../styles/global.css';
+import Fuss from '../components/Fuss.astro';
+import { NAME } from '../begriffe';
+interface Props { titel?: string | null; beschreibung?: string | null; fuss?: boolean }
+const { titel, beschreibung, fuss = true } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel && titel !== NAME ? `${titel} – ${NAME}` : NAME}</title>
+    {beschreibung && <meta name="description" content={beschreibung} />}
+    <meta name="theme-color" content="#16213b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    {fuss && <a class="sprung" href="#inhalt">Zum Inhalt</a>}
+    <slot name="kopf" />
+    <main id="inhalt"><slot /></main>
+    {fuss && <Fuss />}
+  </body>
+</html>
+<style>
+  .sprung { position: absolute; z-index: 1; left: 1rem; top: -4rem; padding: .5rem 1rem; background: var(--papier); }
+  .sprung:focus { top: 1rem; }
+</style>

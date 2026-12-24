@@ -1,0 +1,16 @@
+---
+import { NAME, RECHTLICHES } from '../begriffe';
+---
+<footer>
+  <div class="huelle">
+    <p>{NAME} GbR</p>
+    <nav aria-label="Rechtliches">{RECHTLICHES.map(({ href, text }) => <a href={href}>{text}</a>)}</nav>
+  </div>
+</footer>
+<style>
+  footer { border-top: 7px solid var(--nacht); }
+  .huelle { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; padding-block: 2rem; }
+  p { font: italic 1.375rem/1.2 var(--schrift-titel); }
+  nav { display: flex; gap: 1.75rem; }
+  a { padding-block: .5rem; }
+</style>

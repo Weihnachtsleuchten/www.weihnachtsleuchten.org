@@ -1,0 +1,15 @@
+---
+// Leere Schreibzeilen wie im Übergabeprotokoll. Nur bei "npm run dev" sichtbar.
+interface Props { zeilen?: number; breite?: string }
+const { zeilen = 1, breite = '100%' } = Astro.props;
+---
+{import.meta.env.DEV && (
+  <span class="leer" style={`--b:${breite}`} aria-hidden="true">
+    {Array.from({ length: zeilen }, () => <span />)}
+  </span>
+)}
+<style>
+  .leer { display: block; width: var(--b); max-width: 100%; }
+  .leer span { display: block; height: 1.6em; border-bottom: 1px solid var(--linie); }
+  .leer span:last-child:not(:first-child) { width: 62%; }
+</style>

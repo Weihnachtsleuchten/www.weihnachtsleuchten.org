@@ -1,0 +1,11 @@
+---
+import { getEntry } from 'astro:content';
+import Unterseite from '../layouts/Unterseite.astro';
+import Inhalt from '../components/Inhalt.astro';
+
+export function getStaticPaths() {
+  return ['kontakt', 'impressum', 'datenschutz'].map((seite) => ({ params: { seite } }));
+}
+const eintrag = (await getEntry('seiten', Astro.params.seite))!;
+---
+<Unterseite {...eintrag.data}><Inhalt eintrag={eintrag} zeilen={8} /></Unterseite>

@@ -1,0 +1,40 @@
+---
+// Die Abrechnung einer Auflage nach § 2 und § 3. Der Rest wird berechnet.
+import type { CollectionEntry } from 'astro:content';
+import { euro } from '../begriffe';
+import Leer from './Leer.astro';
+interface Props { auflage: CollectionEntry<'auflagen'> }
+const { einnahmen, ausgaben, spende, empfaenger, nachweis } = Astro.props.auflage.data;
+const zeilen = [['Einnahmen', einnahmen], ['Ausgaben', ausgaben], ['Spende', spende]] as const;
+const komplett = einnahmen != null && ausgaben != null && spende != null;
+const rest = komplett ? Math.round((einnahmen - ausgaben - spende) * 100) / 100 : null;
+const sichtbar = import.meta.env.DEV || zeilen.some(([, w]) => w != null);
+---
+{sichtbar && (
+  <div class="abrechnung">
+    <dl>
+      {zeilen.map(([name, wert]) => (wert != null || import.meta.env.DEV) && (
+        <div><dt>{name}</dt><dd>{wert != null ? euro(wert) : <Leer breite="7rem" />}</dd></div>
+      ))}
+      {(rest != null || import.meta.env.DEV) && (
+        <div class="rest"><dt>Rest</dt><dd>{rest != null ? euro(rest) : <Leer breite="7rem" />}</dd></div>
+      )}
+    </dl>
+    {(empfaenger || nachweis || import.meta.env.DEV) && (
+      <div class="ziel">
+        <h3>Empfänger</h3>
+        {empfaenger ? <p>{empfaenger}</p> : <Leer zeilen={2} />}
+        {nachweis && <p><a href={nachweis}>Spendenquittung</a></p>}
+      </div>
+    )}
+  </div>
+)}
+<style>
+  .abrechnung { display: grid; grid-template-columns: 3fr 2fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); }
+  dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .8rem; border-bottom: 1px solid var(--linie); font-size: 1.3125rem; }
+  dd { font-variant-numeric: tabular-nums lining-nums; text-align: right; }
+  dl > .rest { border-block: 4px solid var(--nacht); margin-top: -1px; font-weight: 700; }
+  .ziel { padding-top: .6rem; }
+  .ziel p { margin-top: .5rem; }
+  @media (max-width: 46rem) { .abrechnung { grid-template-columns: 1fr; } }
+</style>

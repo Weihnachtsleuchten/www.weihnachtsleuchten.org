@@ -1,0 +1,28 @@
+---
+// Bogen, Kerzen und Stern aus dem Logo. Er steht ohne Balken direkt auf der Kante darunter.
+interface Props { entzuenden?: boolean }
+const { entzuenden = false } = Astro.props;
+const kerzen = [[51.04, 184.52], [77.88, 141.58], [119.97, 112.27], [170, 102], [220.03, 112.27], [262.12, 141.58], [288.96, 184.52]];
+---
+<svg class:list={['bogen', { entzuenden }]} viewBox="30 62 280 206" aria-hidden="true">
+  <path class="holz" d="M38 268A132 132 0 0 1 302 268H284A114 114 0 0 0 56 268Z" />
+  {kerzen.map(([x, y], i) => (
+    <g transform={`translate(${x} ${y})`}>
+      <rect class="holz" x="-4.5" width="9" height="42" />
+      <path class="flamme" style={`--i:${Math.abs(i - 3)}`} d="M0-29C3-21 7.5-17 7.5-11A7.5 7.5 0 0 1-7.5-11C-7.5-17-3-21 0-29Z" />
+    </g>
+  ))}
+  <path class="stern" d="M170 164Q178.5 205.5 220 214Q178.5 222.5 170 264Q161.5 222.5 120 214Q161.5 205.5 170 164Z" />
+</svg>
+<style>
+  .bogen { width: 100%; overflow: visible; }
+  .holz { fill: var(--papier); }
+  .flamme, .stern { fill: var(--licht); }
+  .flamme { transform-origin: 0 -4px; }
+  /* Erst der Stern, dann die Kerzen von der Mitte nach außen */
+  .stern { transform-origin: 170px 214px; }
+  .entzuenden .flamme { animation: an .7s calc(1.9s + var(--i) * .35s) cubic-bezier(.2, .9, .3, 1.2) backwards; }
+  .entzuenden .stern { animation: auf 1.5s .4s ease-out backwards; }
+  @keyframes an { from { opacity: 0; transform: scale(.2); } }
+  @keyframes auf { from { opacity: 0; transform: scale(.3); } }
+</style>

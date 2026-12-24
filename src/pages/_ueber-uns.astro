@@ -1,0 +1,32 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Unterseite from '../layouts/Unterseite.astro';
+import Inhalt from '../components/Inhalt.astro';
+import Leer from '../components/Leer.astro';
+
+const seite = (await getEntry('seiten', 'ueber-uns'))!;
+const personen = (await getCollection('gesellschafter'))
+  .filter(({ data }) => import.meta.env.DEV || data.name)
+  .sort((a, b) => a.id.localeCompare(b.id));
+---
+<Unterseite {...seite.data}>
+  <Inhalt eintrag={seite} />
+  <div class="personen">
+    {personen.map((p) => (
+      <section>
+        <Inhalt eintrag={p} />
+        <div class="unterschrift">
+          <h2>{p.data.name ?? <Leer breite="70%" />}</h2>
+          {p.data.aufgabe ? <p>{p.data.aufgabe}</p> : <Leer breite="45%" />}
+        </div>
+      </section>
+    ))}
+  </div>
+</Unterseite>
+<style>
+  /* Zwei gleiche Hälften, unten je eine Unterschriftszeile wie in der Urkunde */
+  .personen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 4rem clamp(2rem, 7vw, 6rem); margin-top: var(--abstand); }
+  section { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  .unterschrift { border-top: 2px solid var(--nacht); padding-top: .9rem; }
+  h2 { font-size: 2rem; }
+</style>

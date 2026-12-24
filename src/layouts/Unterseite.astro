@@ -1,0 +1,29 @@
+---
+import Basis from './Basis.astro';
+import Kopfnavigation from '../components/Kopfnavigation.astro';
+import Schwibbogen from '../components/Schwibbogen.astro';
+import Leer from '../components/Leer.astro';
+interface Props { titel?: string | null; beschreibung?: string | null; einleitung?: string | null }
+const { titel, beschreibung, einleitung } = Astro.props;
+---
+<Basis titel={titel} beschreibung={beschreibung}>
+  <div class="nacht" slot="kopf">
+    <Kopfnavigation />
+    <div class="huelle titel">
+      <h1>{titel ?? <Leer breite="60%" />}</h1>
+      <div class="bogen"><Schwibbogen /></div>
+    </div>
+  </div>
+  <div class="huelle abschnitt">
+    {einleitung ? <p class="einleitung vorspann">{einleitung}</p> : import.meta.env.DEV && <div class="einleitung vorspann"><Leer zeilen={2} /></div>}
+    <slot />
+  </div>
+</Basis>
+<style>
+  .nacht { background: linear-gradient(var(--nacht-tief), var(--nacht)); color: var(--papier); }
+  .titel { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; padding-top: clamp(1.5rem, 5vw, 3.5rem); }
+  h1 { flex: 1; min-width: 0; padding-bottom: 1.75rem; overflow-wrap: break-word; hyphens: auto; }
+  .bogen { flex: none; width: clamp(6.5rem, 20vw, 14rem); }
+  .vorspann { margin-bottom: 3.5rem; }
+  @media (max-width: 30rem) { .titel { gap: 1rem; } h1 { font-size: 2.375rem; } }
+</style>

@@ -1,0 +1,82 @@
+/* Ziffern sind ausgenommen: sie kommen wie auf dem Aufsteller aus der Times. */
+@font-face {
+  font-family: 'Fell';
+  src: url('@fontsource/im-fell-english/files/im-fell-english-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0020-002F, U+003A-00FF, U+2013-201E, U+2026;
+}
+@font-face {
+  font-family: 'Fell';
+  font-style: italic;
+  src: url('@fontsource/im-fell-english/files/im-fell-english-latin-400-italic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0020-002F, U+003A-00FF, U+2013-201E, U+2026;
+}
+
+:root {
+  --nacht: #1f2e4f;
+  --nacht-tief: #16213b;
+  --gold: #dc9a26;
+  --licht: #f2b84b;
+  --papier: #fff;
+  --grau: #55617c;
+  --linie: #b9c1d1;
+
+  --schrift-titel: 'Fell', 'Times New Roman', Times, serif;
+  --schrift-text: 'Alegreya Sans', 'Gill Sans', Calibri, sans-serif;
+
+  --rand: clamp(1.25rem, 5vw, 4rem);
+  --breite: 68rem;
+  --abstand: clamp(4rem, 9vw, 7.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papier);
+  color: var(--nacht);
+  font: 400 1.1875rem/1.6 var(--schrift-text);
+  font-variant-numeric: lining-nums;
+}
+main { flex: 1; }
+img, svg { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--schrift-titel);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+h3 { font-size: 1.625rem; }
+
+a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.huelle { width: 100%; max-width: calc(var(--breite) + 2 * var(--rand)); margin-inline: auto; padding-inline: var(--rand); }
+.abschnitt { padding-block: var(--abstand); }
+.abschnitt + .abschnitt { padding-top: 0; }
+.einleitung { font-size: clamp(1.3rem, 2.4vw, 1.625rem); line-height: 1.45; max-width: 34em; }
+
+/* Text aus Markdown */
+.text { max-width: 38em; }
+.text > * + * { margin-top: 1em; }
+.text > * + :is(h2, h3) { margin-top: 2em; }
+.text :is(ul, ol) { padding-left: 1.3em; }
+.text li::marker { color: var(--gold); }
+.text blockquote { padding-left: 1.25em; border-left: 3px solid var(--gold); }
+.text hr { border: 0; border-top: 1px solid var(--linie); margin-block: 2.5em; }
+
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

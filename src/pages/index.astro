@@ -1,0 +1,42 @@
+---
+import { getEntry } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import Schwibbogen from '../components/Schwibbogen.astro';
+import Leer from '../components/Leer.astro';
+
+const seite = (await getEntry('seiten', 'start'))!;
+const { titel, beschreibung, einleitung } = seite.data;
+// Sterne am Himmel: x %, y %, Größe in px
+const sterne = [[6, 58, 14], [13, 30, 22], [22, 66, 12], [27, 22, 13], [73, 20, 14], [79, 62, 12], [88, 34, 22], [95, 64, 14]];
+---
+<Basis titel={titel} beschreibung={beschreibung} fuss={false}>
+  <div class="nacht" slot="kopf">
+    <div class="himmel">
+      {sterne.map(([x, y, g]) => (
+        <svg class="stern" style={`left:${x}%;top:${y}%;width:${g}px`} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q14 10 23 12Q14 14 12 23Q10 14 1 12Q10 10 12 1Z" /></svg>
+      ))}
+      <div class="bogen"><Schwibbogen entzuenden /></div>
+    </div>
+  </div>
+
+  <section class="huelle name">
+    <h1>{titel}</h1>
+    {einleitung ? <p class="einleitung">{einleitung}</p> : <div class="einleitung zeilen"><Leer zeilen={2} /></div>}
+  </section>
+</Basis>
+<style>
+  .nacht { background: linear-gradient(var(--nacht-tief), var(--nacht)); color: var(--papier); overflow: hidden; }
+  .himmel { position: relative; padding: clamp(4rem, 13vh, 8rem) var(--rand) 0; }
+  /* Der Bogen steht auf der Papierkante, das Licht fällt nach außen */
+  .bogen { position: relative; width: min(100%, 38rem, 68svh); min-width: min(100%, 18rem); margin-inline: auto; }
+  .bogen::before { content: ''; position: absolute; inset: -30% -45% 0; background: radial-gradient(ellipse at 50% 78%, #f0a63a80, #d98a2b38 26%, #c97a2b12 46%, transparent 64%); animation: schein 2.6s .4s ease-out backwards; }
+  @keyframes schein { from { opacity: 0; } }
+  .bogen > :global(svg) { position: relative; }
+  .stern { position: absolute; fill: none; stroke: var(--papier); stroke-width: 1.4; opacity: .7; }
+  @media (max-width: 46rem) { .stern:nth-of-type(3), .stern:nth-of-type(6) { display: none; } }
+  .name { text-align: center; padding-block: clamp(1.75rem, 5vh, 3.5rem) 4rem; }
+  .name h1 { font-size: clamp(2.5rem, 10.5vw, 7rem); line-height: 1; }
+  .name .einleitung { margin: 1.5rem auto 0; }
+  .zeilen { max-width: 26em; }
+  .zeilen :global(.leer span) { margin-inline: auto; }
+</style>

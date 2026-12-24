@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+import Unterseite from '../layouts/Unterseite.astro';
+import Inhalt from '../components/Inhalt.astro';
+import Abrechnung from '../components/Abrechnung.astro';
+import Leer from '../components/Leer.astro';
+import { ladeAuflagen } from '../begriffe';
+
+const seite = (await getEntry('seiten', 'spenden'))!;
+const auflagen = (await ladeAuflagen()).filter(({ data }) => import.meta.env.DEV || data.einnahmen != null);
+---
+<Unterseite {...seite.data}>
+  <Inhalt eintrag={seite} />
+  {auflagen.map((a) => (
+    <section>
+      <h2>{a.data.titel ? <a href={`/auflagen/${a.id}`}>{a.data.titel}</a> : <Leer breite="50%" />}</h2>
+      <Abrechnung auflage={a} />
+    </section>
+  ))}
+</Unterseite>
+<style>
+  section { margin-top: var(--abstand); }
+  h2 { margin-bottom: 1.75rem; }
+</style>

@@ -1,0 +1,21 @@
+---
+import { NAME, NAVIGATION } from '../begriffe';
+const pfad = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class="huelle">
+  {pfad && <a class="name" href="/">{NAME}</a>}
+  <nav aria-label="Hauptnavigation">
+    {NAVIGATION.map(({ href, text }) => (
+      <a href={href} aria-current={pfad === href ? 'page' : pfad.startsWith(href + '/') ? 'true' : undefined}>{text}</a>
+    ))}
+  </nav>
+</header>
+<style>
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding-block: 1.25rem; }
+  a { color: var(--papier); text-decoration: none; padding-block: .5rem; }
+  .name { font: italic 1.625rem/1.2 var(--schrift-titel); }
+  nav { margin-left: auto; display: flex; gap: clamp(1rem, 3vw, 2.25rem); }
+  @media (max-width: 34rem) { nav { margin-left: 0; width: 100%; justify-content: space-between; } }
+  nav a { border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current] { border-color: var(--licht); }
+</style>
