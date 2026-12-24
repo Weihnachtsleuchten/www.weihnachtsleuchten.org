@@ -45,6 +45,8 @@ Die Spendenquittung kommt nach `public/nachweise/`.
 
 ## Veröffentlichen
 
-`npm run deploy` baut die Website und lädt sie zu Cloudflare Workers hoch (`wrangler.jsonc`).
-Dafür müssen `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` als Umgebungsvariablen gesetzt sein.
-Das Token gehört nie ins Repository.
+Jeder Merge in `main` geht automatisch online: Die Pipeline `.github/workflows/website.yml` prüft und baut
+die Website und lädt sie zu Cloudflare Workers hoch (`wrangler.jsonc`). In Pull Requests prüft sie nur.
+
+Sie braucht zwei Secrets im Repository: `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID`.
+Läuft das Token ab, muss dort ein neues hinterlegt werden.
