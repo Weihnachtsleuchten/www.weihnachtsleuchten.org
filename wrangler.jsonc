@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "weihnachtsleuchten",
+  "compatibility_date": "2026-12-24",
+  // Rein statische Website: nur die gebauten Dateien, kein eigener Code
+  "assets": {
+    "directory": "./dist"
+  }
+}
