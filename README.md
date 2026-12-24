@@ -42,3 +42,9 @@ In der Vorschau erscheinen leere Felder als Schreibzeilen. Auf der fertigen Webs
 
 Der Rest in der Abrechnung ist Einnahmen minus Ausgaben minus Spende und wird berechnet.
 Die Spendenquittung kommt nach `public/nachweise/`.
+
+## Veröffentlichen
+
+`npm run deploy` baut die Website und lädt sie zu Cloudflare Workers hoch (`wrangler.jsonc`).
+Dafür müssen `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` als Umgebungsvariablen gesetzt sein.
+Das Token gehört nie ins Repository.
