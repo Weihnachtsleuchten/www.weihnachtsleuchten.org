@@ -9,7 +9,7 @@ const { titel, beschreibung, einleitung } = seite.data;
 // Sterne am Himmel: x %, y %, Größe in px
 const sterne = [[6, 58, 14], [13, 30, 22], [22, 66, 12], [27, 22, 13], [73, 20, 14], [79, 62, 12], [88, 34, 22], [95, 64, 14]];
 ---
-<Basis titel={titel} beschreibung={beschreibung} fuss={false}>
+<Basis titel={titel} beschreibung={beschreibung}>
   <div class="nacht" slot="kopf">
     <div class="himmel">
       {sterne.map(([x, y, g]) => (
@@ -34,7 +34,7 @@ const sterne = [[6, 58, 14], [13, 30, 22], [22, 66, 12], [27, 22, 13], [73, 20, 
   .bogen > :global(svg) { position: relative; }
   .stern { position: absolute; fill: none; stroke: var(--papier); stroke-width: 1.4; opacity: .7; }
   @media (max-width: 46rem) { .stern:nth-of-type(3), .stern:nth-of-type(6) { display: none; } }
-  .name { text-align: center; padding-block: clamp(1.75rem, 5vh, 3.5rem) 4rem; }
+  .name { text-align: center; padding-block: clamp(1.75rem, 5vh, 3.5rem) 2rem; }
   .name h1 { font-size: clamp(2.5rem, 10.5vw, 7rem); line-height: 1; }
   .name .einleitung { margin: 1.5rem auto 0; }
   .zeilen { max-width: 26em; }

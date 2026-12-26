@@ -5,8 +5,8 @@ import '@fontsource/alegreya-sans/latin-700.css';
 import '../styles/global.css';
 import Fuss from '../components/Fuss.astro';
 import { NAME } from '../begriffe';
-interface Props { titel?: string | null; beschreibung?: string | null; fuss?: boolean }
-const { titel, beschreibung, fuss = true } = Astro.props;
+interface Props { titel?: string | null; beschreibung?: string | null }
+const { titel, beschreibung } = Astro.props;
 ---
 <!doctype html>
 <html lang="de">
@@ -15,14 +15,15 @@ const { titel, beschreibung, fuss = true } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titel && titel !== NAME ? `${titel} – ${NAME}` : NAME}</title>
     {beschreibung && <meta name="description" content={beschreibung} />}
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="theme-color" content="#16213b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    {fuss && <a class="sprung" href="#inhalt">Zum Inhalt</a>}
+    <a class="sprung" href="#inhalt">Zum Inhalt</a>
     <slot name="kopf" />
     <main id="inhalt"><slot /></main>
-    {fuss && <Fuss />}
+    <Fuss />
   </body>
 </html>
 <style>

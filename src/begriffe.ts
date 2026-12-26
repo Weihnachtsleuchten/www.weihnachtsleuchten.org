@@ -2,7 +2,12 @@ import { getCollection } from 'astro:content';
 
 export const NAME = 'Weihnachtsleuchten';
 
-export const NAVIGATION = [
+// Das Menü erscheint erst, wenn hier Seiten stehen. Vorbereitet sind:
+// /auflagen, /spenden, /ueber-uns, /kontakt
+export const NAVIGATION: { href: string; text: string }[] = [];
+
+// Vorbereitete Einträge
+export const NAVIGATION_SPAETER = [
   { href: '/auflagen', text: 'Auflagen' },
   { href: '/spenden', text: 'Spenden' },
   { href: '/ueber-uns', text: 'Über uns' },
