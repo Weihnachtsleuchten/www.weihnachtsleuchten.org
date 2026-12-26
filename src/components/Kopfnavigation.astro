@@ -4,11 +4,11 @@ const pfad = Astro.url.pathname.replace(/\/$/, '');
 ---
 <header class="huelle">
   {pfad && <a class="name" href="/">{NAME}</a>}
-  <nav aria-label="Hauptnavigation">
+  {NAVIGATION.length > 0 && <nav aria-label="Hauptnavigation">
     {NAVIGATION.map(({ href, text }) => (
       <a href={href} aria-current={pfad === href ? 'page' : pfad.startsWith(href + '/') ? 'true' : undefined}>{text}</a>
     ))}
-  </nav>
+  </nav>}
 </header>
 <style>
   header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 2rem; padding-block: 1.25rem; }

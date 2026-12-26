@@ -15,7 +15,7 @@ const { titel, beschreibung, einleitung } = Astro.props;
     </div>
   </div>
   <div class="huelle abschnitt">
-    {einleitung ? <p class="einleitung vorspann">{einleitung}</p> : import.meta.env.DEV && <div class="einleitung vorspann"><Leer zeilen={2} /></div>}
+    {einleitung ? <p class="einleitung vorspann">{einleitung}</p> : einleitung === null && import.meta.env.DEV && <div class="einleitung vorspann"><Leer zeilen={2} /></div>}
     <slot />
   </div>
 </Basis>

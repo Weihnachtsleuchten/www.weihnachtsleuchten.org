@@ -5,5 +5,13 @@
   // Rein statische Website: nur die gebauten Dateien, kein eigener Code
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Cloudflare legt DNS-Einträge und Zertifikate für diese Adressen selbst an
+  "routes": [
+    { "pattern": "www.weihnachtsleuchten.org", "custom_domain": true },
+    { "pattern": "weihnachtsleuchten.org", "custom_domain": true }
+  ],
+  // Nur unter der eigenen Domain erreichbar
+  "workers_dev": false,
+  "preview_urls": false
 }

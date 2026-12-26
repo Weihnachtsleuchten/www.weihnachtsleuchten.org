@@ -10,12 +10,12 @@ npm run build    # fertige Website in dist/
 
 ## Stand
 
-Zurzeit gibt es nur die Startseite mit Kerzen, Name und kurzem Text (`src/content/seiten/start.md`).
+Zurzeit gibt es die Startseite mit Kerzen, Name und kurzem Text, dazu Impressum und Datenschutz.
 Alles andere liegt bereit, aber stillgelegt: Astro übergeht in `src/pages/` alles, was mit `_` beginnt.
 
 - Unterseite einschalten: den `_` am Anfang des Namens entfernen, z. B. `_spenden.astro` → `spenden.astro`.
 - Volle Startseite mit Menü und Abschnitten: `_start-voll.astro` ersetzt `index.astro`.
-  Menü und Fußzeile verlinken alle Unterseiten, also diese vorher einschalten.
+- Menü: die Einträge in `src/begriffe.ts` von `NAVIGATION_SPAETER` nach `NAVIGATION` übernehmen.
 
 ## Wo steht was?
 
